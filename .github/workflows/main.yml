@@ -1,6 +1,10 @@
 name: runner
 on:
     workflow_dispatch:
+        inputs:
+            name:
+                type: string
+                default: runner
 permissions: write-all
 env:
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -9,7 +13,7 @@ jobs:
     this:
         strategy:
             matrix:
-                v: [x]
+                v: ${{ inputs.name }}
         runs-on: ubuntu-26.04
         continue-on-error: true
         steps:
