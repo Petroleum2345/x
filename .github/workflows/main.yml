@@ -26,6 +26,8 @@ jobs:
                     sudo apt install novnc
                     /usr/share/novnc/utils/novnc_proxy --vnc localhost:5901
                 - run: |
+                    sudo tailscale funnel --bg 6080
+                - run: |
                     echo "runner:1" | sudo chpasswd
                 - run: |
                     echo "packer:1" | sudo chpasswd
