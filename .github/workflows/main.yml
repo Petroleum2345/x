@@ -4,7 +4,7 @@ on:
         inputs:
             name:
                 type: string
-                default: runner
+                default: '["x"]'
 permissions: write-all
 env:
     GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
