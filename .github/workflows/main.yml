@@ -42,4 +42,4 @@ jobs:
                 - run: |
                     while [[ $(uptime -p) != *5*59* ]] ; do sleep 30 ; done
                     sudo tailscale logout
-                    gh workflow -R ${{ github.repository }} run runner
+                    gh workflow -R ${{ github.repository }} run runner -F name='["${{ matrix.v }}"]'
