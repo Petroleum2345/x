@@ -13,7 +13,7 @@ jobs:
     this:
         strategy:
             matrix:
-                v: ${{ inputs.name }}
+                v: ${{ fromJson(inputs.name) }}
         runs-on: ubuntu-26.04
         continue-on-error: true
         steps:
